@@ -1,0 +1,131 @@
+{
+    "champion_model": "Ridge",
+    "selection_basis": "automated multi-criteria selection: R2 gap strictly below 5.0 pp, then highest validation R2 (within tolerance), then smaller model size, lower training time and lower prediction time",
+    "selection_explanation": "Ridge Regression selected: passed gap rule (< 5.0 pp); 1 finalist(s) within 1.0 pp of best validation R2 (75.99%); lowest weighted size/train-time/predict-time cost.",
+    "selection_policy": {
+        "max_r2_gap_pct (strictly below)": 5.0,
+        "r2_tolerance_pct": 1.0,
+        "weights": {
+            "model_size_mb": 0.4,
+            "training_time_seconds": 0.3,
+            "prediction_time_ms": 0.3
+        },
+        "fallback_used": false,
+        "finalist_ranking": [
+            "Ridge"
+        ],
+        "selection_data": "training data only (CV validation); test set untouched"
+    },
+    "selection_comparison": {
+        "Ridge": {
+            "model_size_mb": 0.004387855529785156,
+            "training_time_seconds": 0.0378426999959629,
+            "prediction_time_ms": 6.554291999782436,
+            "training_r2_pct": 76.1217439189805,
+            "validation_r2_pct": 75.99441777367414,
+            "r2_gap_pct": 0.12732614530635544,
+            "validation_rmse": 5.968247619595597,
+            "eligible": true,
+            "status": "champion"
+        },
+        "KNN": {
+            "model_size_mb": 2.2931575775146484,
+            "training_time_seconds": 0.03277280001202598,
+            "prediction_time_ms": 10.274429999990389,
+            "training_r2_pct": 60.03580554136933,
+            "validation_r2_pct": 54.48307232729665,
+            "r2_gap_pct": 5.552733214072681,
+            "validation_rmse": 8.219086074486812,
+            "eligible": false,
+            "status": "rejected_r2_gap_>=5.0pp"
+        },
+        "DecisionTree": {
+            "model_size_mb": 0.009432792663574219,
+            "training_time_seconds": 0.08963600001879968,
+            "prediction_time_ms": 9.348678000387736,
+            "training_r2_pct": 41.040605910127894,
+            "validation_r2_pct": 36.145293868860875,
+            "r2_gap_pct": 4.895312041267019,
+            "validation_rmse": 9.73461201632486,
+            "eligible": true,
+            "status": "eligible_but_below_r2_tolerance"
+        },
+        "RandomForest": {
+            "model_size_mb": 17.184106826782227,
+            "training_time_seconds": 5.563409800000954,
+            "prediction_time_ms": 67.13454000011552,
+            "training_r2_pct": 76.14034450334495,
+            "validation_r2_pct": 61.80674574278532,
+            "r2_gap_pct": 14.333598760559632,
+            "validation_rmse": 7.528553816197031,
+            "eligible": false,
+            "status": "rejected_r2_gap_>=5.0pp"
+        },
+        "GradientBoosting": {
+            "model_size_mb": 0.15785694122314453,
+            "training_time_seconds": 1.0000753000203986,
+            "prediction_time_ms": 8.371168000157923,
+            "training_r2_pct": 76.23467942797517,
+            "validation_r2_pct": 74.08538947103126,
+            "r2_gap_pct": 2.1492899569439032,
+            "validation_rmse": 6.201407577527427,
+            "eligible": true,
+            "status": "eligible_but_below_r2_tolerance"
+        },
+        "HistGradientBoosting": {
+            "model_size_mb": 0.3654794692993164,
+            "training_time_seconds": 0.6824465999961831,
+            "prediction_time_ms": 14.204176000203006,
+            "training_r2_pct": 78.21508466026395,
+            "validation_r2_pct": 73.19277499511098,
+            "r2_gap_pct": 5.022309665152974,
+            "validation_rmse": 6.307429320540016,
+            "eligible": false,
+            "status": "rejected_r2_gap_>=5.0pp"
+        }
+    },
+    "all_models_test_metrics": {
+        "Ridge": {
+            "r2": 0.7697469630553443,
+            "mae": 4.6605953347641345,
+            "mse": 34.31316585839139,
+            "rmse": 5.85774409294153
+        },
+        "KNN": {
+            "r2": 0.5677456742819458,
+            "mae": 6.417338550724637,
+            "mse": 64.41615089287964,
+            "rmse": 8.025967287055165
+        },
+        "DecisionTree": {
+            "r2": 0.3817398343735434,
+            "mae": 7.73344482222757,
+            "mse": 92.13543451275437,
+            "rmse": 9.59872046226758
+        },
+        "RandomForest": {
+            "r2": 0.6275716709157069,
+            "mae": 5.974400347368032,
+            "mse": 55.50065786669545,
+            "rmse": 7.449876365866446
+        },
+        "GradientBoosting": {
+            "r2": 0.7476104198463676,
+            "mae": 4.880072631541864,
+            "mse": 37.61203604373292,
+            "rmse": 6.132865239325981
+        },
+        "HistGradientBoosting": {
+            "r2": 0.7410452659492377,
+            "mae": 4.956347624361339,
+            "mse": 38.59039974979875,
+            "rmse": 6.212117171286996
+        }
+    },
+    "champion_error_summary": {
+        "mean_residual": 0.13293120776359985,
+        "median_abs_error": 3.8880986550755825,
+        "p90_abs_error": 9.605120672178856,
+        "max_abs_error": 21.992351429469643
+    }
+}

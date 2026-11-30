@@ -1,0 +1,125 @@
+{
+    "number_of_decisions_made": {
+        "type": "numeric",
+        "min": 82.0,
+        "max": 165.0,
+        "default": 120.0,
+        "integer": true
+    },
+    "context_switch_count": {
+        "type": "numeric",
+        "min": 0.0,
+        "max": 21.0,
+        "default": 8.0,
+        "integer": true
+    },
+    "notifications_received": {
+        "type": "numeric",
+        "min": 37.0,
+        "max": 101.0,
+        "default": 65.0,
+        "integer": true
+    },
+    "screen_time_min": {
+        "type": "numeric",
+        "min": 20.0,
+        "max": 852.2,
+        "default": 301.3,
+        "integer": false
+    },
+    "deep_work_min": {
+        "type": "numeric",
+        "min": 0.0,
+        "max": 312.8,
+        "default": 95.3,
+        "integer": false
+    },
+    "task_complexity_avg": {
+        "type": "numeric",
+        "min": 1.0,
+        "max": 10.0,
+        "default": 5.5,
+        "integer": false
+    },
+    "caffeine_mg": {
+        "type": "numeric",
+        "min": 0.0,
+        "max": 422.9,
+        "default": 128.6,
+        "integer": false
+    },
+    "break_frequency": {
+        "type": "numeric",
+        "min": 0.0,
+        "max": 13.0,
+        "default": 4.0,
+        "integer": true
+    },
+    "sleep_hours": {
+        "type": "numeric",
+        "min": 3.0,
+        "max": 11.0,
+        "default": 6.91,
+        "integer": false
+    },
+    "deep_sleep_pct": {
+        "type": "numeric",
+        "min": 0.0,
+        "max": 41.1,
+        "default": 18.97,
+        "integer": false
+    },
+    "hydration_l": {
+        "type": "numeric",
+        "min": 0.3,
+        "max": 4.57,
+        "default": 1.89,
+        "integer": false
+    },
+    "mood": {
+        "type": "categorical",
+        "options": [
+            "Happy",
+            "Low",
+            "Neutral"
+        ]
+    },
+    "work_type": {
+        "type": "categorical",
+        "options": [
+            "Manual",
+            "Office",
+            "Remote",
+            "Student"
+        ]
+    },
+    "work_environment": {
+        "type": "categorical",
+        "options": [
+            "Moderate Noise",
+            "Noisy",
+            "Quiet"
+        ]
+    },
+    "noise_level_db": {
+        "type": "numeric",
+        "min": 20.0,
+        "max": 84.8,
+        "default": 47.9,
+        "integer": false
+    },
+    "temperature_c": {
+        "type": "numeric",
+        "min": 15.0,
+        "max": 35.0,
+        "default": 23.0,
+        "integer": false
+    },
+    "workload_score": {
+        "type": "numeric",
+        "min": 1.0,
+        "max": 10.0,
+        "default": 5.7,
+        "integer": false
+    }
+}

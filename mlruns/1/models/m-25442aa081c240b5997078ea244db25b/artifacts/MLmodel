@@ -1,0 +1,24 @@
+artifact_path: file:///C:/Users/malla/OneDrive/Desktop/Mental Tiredness Finalized
+  Model/mlruns/1/models/m-25442aa081c240b5997078ea244db25b/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.9
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+mlflow_version: 3.18.0
+model_id: m-25442aa081c240b5997078ea244db25b
+model_size_bytes: 8721
+model_uuid: m-25442aa081c240b5997078ea244db25b
+prompts: null
+run_id: 4cc64e1c04de4ceb8e72a7e76592d324
+utc_time_created: '2026-11-30 16:18:39.845941'

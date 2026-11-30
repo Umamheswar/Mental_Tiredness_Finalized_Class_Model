@@ -1,0 +1,163 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: data/raw/mental_tiredness_cleaned.csv
+      hash: md5
+      md5: 2dc107365d47667c883cb4ddebbf3a20
+      size: 2016085
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: a9b7c7fc16032498e9853d94f1cf2a4b
+      size: 1905
+    outs:
+    - path: data/ingested/mental_tiredness.csv
+      hash: md5
+      md5: bbd364179a3c2b24c3cc014571788b81
+      size: 1377512
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/ingested/mental_tiredness.csv
+      hash: md5
+      md5: bbd364179a3c2b24c3cc014571788b81
+      size: 1377512
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: fd13caa788673881a8b4ec7f65895560
+      size: 1525
+    params:
+      params.yaml:
+        random_state: 42
+        test_size: 0.2
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: d9abc168761942f3936d659419b05241
+      size: 275580
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 9119203d67644febf25251324408a921
+      size: 1102218
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: d9abc168761942f3936d659419b05241
+      size: 275580
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 9119203d67644febf25251324408a921
+      size: 1102218
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 55a8363ac2152f8788827583c8fc30c5
+      size: 1880
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 075ba5e02dad1807d10f6b6b5e7d1d37
+      size: 258263
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: a5e160e864fa7db8e784d3638e567594
+      size: 1032984
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: a0e9e2f40af06170159a619a62061e0f
+      size: 20318
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: a534e537c9d349e43f4e86f4e2f20688
+      size: 81235
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: a5e160e864fa7db8e784d3638e567594
+      size: 1032984
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: a534e537c9d349e43f4e86f4e2f20688
+      size: 81235
+    - path: src/model_building.py
+      hash: md5
+      md5: 1df85e11b9ea81d4f3f024ecbcc2d867
+      size: 24846
+    params:
+      params.yaml:
+        cv_folds: 3
+        experiment_name: Mental_Tiredness_DVC_Pipeline
+        measurement:
+          training_time_repeats: 3
+          prediction_n_samples: 50
+          prediction_repeats: 5
+        n_trials: 15
+        random_state: 42
+        selection:
+          max_r2_gap_pct: 5.0
+          r2_tolerance_pct: 1.0
+          weights:
+            model_size_mb: 0.4
+            training_time_seconds: 0.3
+            prediction_time_ms: 0.3
+          fallback_if_none_eligible: smallest_gap
+          gap_penalty_in_search: true
+          gap_penalty_weight: 1.0
+    outs:
+    - path: models
+      hash: md5
+      md5: 277b0436a741b521c21fdd875401fa95.dir
+      size: 20994210
+      nfiles: 9
+    - path: reports/model_comparison.csv
+      hash: md5
+      md5: 7b672473306310ff98098e03485ef507
+      size: 627
+    - path: reports/model_comparison.md
+      hash: md5
+      md5: d0ea44440a5d4ea5b6720e99afd8c56d
+      size: 880
+    - path: reports/model_selection.json
+      hash: md5
+      md5: 44661d6ef7d9865a4005655ae48f4a45
+      size: 6025
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 075ba5e02dad1807d10f6b6b5e7d1d37
+      size: 258263
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: a0e9e2f40af06170159a619a62061e0f
+      size: 20318
+    - path: models
+      hash: md5
+      md5: 277b0436a741b521c21fdd875401fa95.dir
+      size: 20994210
+      nfiles: 9
+    - path: reports/model_selection.json
+      hash: md5
+      md5: 44661d6ef7d9865a4005655ae48f4a45
+      size: 6025
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: f55bae1c5ba6d02ab43926c97aff5d38
+      size: 6784
+    params:
+      params.yaml:
+        experiment_name: Mental_Tiredness_DVC_Pipeline
+    outs:
+    - path: reports/evaluation_details.json
+      hash: md5
+      md5: e001ac441e51d6e4589d80eb757d6374
+      size: 5269
+    - path: reports/metrics.json
+      hash: md5
+      md5: e3b3f890195c4ebc06ecab8da3aa9abe
+      size: 600

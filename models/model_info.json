@@ -1,0 +1,9 @@
+{
+    "model_name": "Ridge",
+    "display_name": "Ridge Regression",
+    "validation_r2_pct": 75.99441777367414,
+    "validation_rmse": 5.968247619595597,
+    "target_min": 0.0,
+    "target_max": 76.74,
+    "target_mean": 25.1802925
+}

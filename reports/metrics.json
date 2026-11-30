@@ -1,0 +1,15 @@
+{
+    "r2": 0.7697469630553443,
+    "mae": 4.6605953347641345,
+    "mse": 34.31316585839139,
+    "rmse": 5.85774409294153,
+    "champion_cv_r2": 0.7599441777367414,
+    "champion_training_r2_pct": 76.1217439189805,
+    "champion_validation_r2_pct": 75.99441777367414,
+    "champion_r2_gap_pct": 0.12732614530635544,
+    "champion_validation_rmse": 5.968247619595597,
+    "champion_model_size_mb": 0.004387855529785156,
+    "champion_training_time_seconds": 0.0378426999959629,
+    "champion_prediction_time_ms": 6.554291999782436,
+    "test_vs_validation_gap_pct": -0.9802785318602787
+}
